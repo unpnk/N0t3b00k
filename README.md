@@ -2,7 +2,7 @@
 
 [Читать по-русски](README.ru.md)
 
-![A board with a storyboard on it](docs/img/board.png)
+![A note on the left, its board on the right](docs/img/split.png)
 
 First of all, this is a notebook for working with **Claude Code** and **Codex**. You write down what you want, the assistant opens the note, reads it, answers right there and draws a diagram on the board if words aren't enough. No more pasting the same wall of text into the terminal.
 

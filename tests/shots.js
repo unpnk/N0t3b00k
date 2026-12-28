@@ -39,7 +39,8 @@
       open(1); await sleep(300); const n = window.__nb.S.notes.get(ID(1)); n.board = { items, view: { x: 0, y: 0, z: 0.6 } }; Board.load(n.board); window.__nb.setMode('board'); await sleep(900); Board.fit(); await sleep(200); document.querySelector('.nav-item[data-type="pinned"]').click(); await sleep(100); document.querySelector('.nav-item[data-type="all"]').click(); return out({ wait: 900 });
     },
     () => out({ shot: 'board' }),
-    async () => { open(2); await sleep(500); document.activeElement.blur(); return out({ shot: 'text', wait: 500 }); },
+    async () => { window.__nb.setMode('split'); await sleep(900); Board.fit(); document.activeElement.blur(); return out({ shot: 'split', wait: 900 }); },
+    async () => { window.__nb.setMode('board'); open(2); await sleep(500); document.activeElement.blur(); return out({ shot: 'text', wait: 500 }); },
     async () => { open(1); await sleep(900); Board.fit(); await sleep(400); Board.select(['s0000001', 's0000002', 'r0000001']); return out({ shot: 'align', wait: 500 }); },
     async () => { Board.select([]); theme('phosphor'); await sleep(500); return out({ shot: 'phosphor', wait: 900 }); },
     async () => { theme('ink'); open(2); await sleep(600); window.__nb.Search.open(); $('#find-q').value = 'roof'; $('#find-q').dispatchEvent(new Event('input', { bubbles: true })); return out({ shot: 'search', wait: 700 }); },

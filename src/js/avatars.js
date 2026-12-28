@@ -1,0 +1,67 @@
+// 25 ASCII avatars — nods to hacker crews, cyberpunk films, the Matrix and digital culture. Original art.
+'use strict';
+const AVATARS = (() => {
+  const A = [
+    ['dedsec', 'DEDSEC', 'Хакер в капюшоне и LED-маске — по мотивам DedSec', 'A hooded hacker in an LED mask — a nod to DedSec',
+      ['  .---.  ', ' /.---.\\ ', ' ||^ ^|| ', ' ||_-_|| ', '/_______\\']],
+    ['glider', 'GLIDER', 'Глайдер из «Жизни» Конвея — эмблема хакеров', 'The Game of Life glider — the hacker emblem',
+      ['         ', '    @    ', '      @  ', '  @ @ @  ', '         ']],
+    ['mask', 'MASK', 'Маска — Anonymous', 'The mask — Anonymous',
+      [' ,-----, ', ' | ^ ^ | ', ' |  ~  | ', ' | \\_/ | ', "  '---'  "]],
+    ['rabbit', 'RABBIT', 'Следуй за белым кроликом — «Матрица»', 'Follow the white rabbit — The Matrix',
+      ['  (\\_/)  ', '  (o.o)  ', ' (> . <) ', '  (")(") ', '         ']],
+    ['pills', 'PILLS', 'Красная или синяя — «Матрица»', 'Red or blue — The Matrix',
+      ['         ', ' .-. .-. ', '(RED|BLU)', " '-' '-' ", '  CHOOSE ']],
+    ['agent', 'AGENT', 'Агент в чёрных очках — «Матрица»', 'An agent in dark shades — The Matrix',
+      ['  _____  ', ' |     | ', ' |=O=O=| ', ' |  -  | ', '  \\_|_/  ']],
+    ['operator', 'OPERATOR', 'Оператор на связи', 'The operator on the line',
+      ['  .---.  ', ' (|o o|) ', '  | ^ |=-', "  '---' o", '         ']],
+    ['netrunner', 'NETRUNNER', 'Нетраннер с кибердеком — киберпанк', 'A netrunner with a cyberdeck — cyberpunk',
+      [' [=====] ', ' |>_  #| ', ' [=====] ', '  /| |\\  ', ' /_| |_\\ ']],
+    ['cyborg', 'CYBORG', 'Полу-человек, полу-машина — «Призрак в доспехах»', 'Half human, half machine — Ghost in the Shell',
+      ['  .---.  ', ' |o |[@| ', ' |  |==| ', ' | -+--| ', "  '-+-'  "]],
+    ['spidertank', 'SPIDER TANK', 'Паукообразный танк с ИИ — «Призрак в доспехах»', 'The AI spider tank — Ghost in the Shell',
+      ['  .---.  ', ' ( o o ) ', "  '-+-'  ", ' /|/ \\|\\ ', '/ /   \\ \\']],
+    ['cyberbrain', 'CYBERBRAIN', 'Кибермозг с разъёмами в затылке — «Призрак в доспехах»', 'A cyberbrain with neck jacks — Ghost in the Shell',
+      ['  .---.  ', ' /  ~~ \\ ', '|  ~~~  |', " \\ =o= /=", "  '-+-'  "]],
+    ['redeye', 'RED EYE', 'Красный глаз ИИ — «Космическая одиссея»', 'The red AI eye — 2001: A Space Odyssey',
+      ['  .---.  ', ' / .-. \\ ', '|  (@)  |', " \\ '-' / ", "  '---'  "]],
+    ['satellite', 'SATELLITE', 'Спутник на орбите — связь откуда угодно', 'A satellite in orbit — a link from anywhere',
+      ['         ', ' ## O ## ', ' ##[#]## ', '    |    ', '         ']],
+    ['deadcow', 'DEAD COW', 'Череп коровы — Cult of the Dead Cow', 'The cow skull — Cult of the Dead Cow',
+      ['  ^__^   ', '  (xx)__ ', '  (__)  )', '    ||-||', '    ^^ ^^']],
+    ['skull', 'SKULL', 'Череп и кости — пиратский флаг сети', 'Skull and bones — the net pirate flag',
+      ['  .---.  ', ' / x x \\ ', ' \\  ^  / ', '  |vvv|  ', ' x  ‾  x ']],
+    ['ghost', 'GHOST', 'Призрак в машине', 'The ghost in the machine',
+      ['  .---.  ', ' / o o \\ ', '|   o   |', '|       |', '|/\\/\\/\\/|']],
+    ['monkey', 'APE', 'Обезьяна [N0t3b00k]', 'The [N0t3b00k] ape',
+      ['  .-"-.  ', ' (o o  ) ', '  | O  \\ ', '   \\__/  ', '  /|  |\\ ']],
+    ['floppy', 'FLOPPY', 'Дискета 1.44 MB — сохранить', 'The 1.44 MB floppy — save',
+      [' ._____. ', ' ||___|| ', ' |  _  | ', ' | |_| | ', " '-----' "]],
+    ['terminal', 'TERMINAL', 'Командная строка', 'The command line',
+      [' .-----. ', ' |>_   | ', ' |     | ', " '--+--' ", '  ==+==  ']],
+    ['cube', 'WIREFRAME', 'Каркасный куб — первые 3D-миры', 'A wireframe cube — the first 3D worlds',
+      ['  +---+  ', ' /   /|  ', '+---+ |  ', '|   | +  ', '|   |/   ']],
+    ['robot', 'ROBOT', 'Робот из старой аркады', 'A robot from an old arcade',
+      ['  [o_o]  ', ' /|___|\\ ', '  |   |  ', '  d   b  ', '         ']],
+    ['tophat', 'TOP HAT', 'Цилиндр и монокль — LulzSec', 'Top hat and monocle — LulzSec',
+      ['  _____  ', ' _|___|_ ', '  (o O)  ', '   \\_/   ', '  lulz   ']],
+    ['padlock', 'PADLOCK', 'Замок — личные заметки под паролем', 'A padlock — private notes under a password',
+      ['  .---.  ', '  |   |  ', ' [=====] ', ' [  o  ] ', ' [=====] ']],
+    ['bug', 'BUG', 'Жук — охота за багами', 'A beetle — bug hunting',
+      ['  \\   /  ', ' -(o o)- ', ' -( | )- ', ' -( | )- ', '  `---`  ']],
+    ['owl', 'OWL', 'Сова — ночной хакер · награда', 'The owl, a night hacker · reward', ['  /\\_/\\  ', ' ( o o ) ', '  ( v )  ', ' /|   |\\ ', '  ^^ ^^  '], true],
+    ['trojan', 'TROJAN', 'Троянский конь · награда', 'The trojan horse · reward', ['     _/\\ ', '  __/ o ', ' |[] |   ', ' |____|  ', '  O  O   '], true],
+    ['rootcrown', 'ROOT CROWN', 'Корона root · награда', 'The root crown · reward', [' .  .  . ', ' |\\/\\/| ', ' | ## | ', ' |____| ', '         '], true],
+    ['datacenter', 'DATACENTER', 'Стойка серверов — награда DATA HOARDER за 999+ заметок', 'A server rack — the DATA HOARDER reward for 999+ notes',
+      [' [=====] ', ' [== o ] ', ' [== o ] ', ' [== o ] ', ' [=====] '], true],
+    ['rain', 'RAIN', 'Зелёный дождь символов — «Матрица»', 'Green code rain — The Matrix',
+      ['1 0 1 0 1', ' 0 1  1 0', '1  0 1 0 ', ' 1 0  0 1', '0 1 1  0 ']],
+  ];
+  // detailed shaded art comes from tools/make_avatars.py (avatar-data.js); the small sketches above are a fallback
+  const ART = (typeof window !== 'undefined' && window.AVATAR_ART) || {};
+  const list = A.map(([id, name, ru, en, art, secret]) => ({ id, name, ru, en, secret: !!secret, art: ART[id] || art.map((l) => l.padEnd(9).slice(0, 9)) }));
+  const get = (id) => list.find((a) => a.id === id) || list[0];
+  const SMALL = (typeof window !== 'undefined' && window.AVATAR_SMALL) || {};
+  return { list, get, text: (id) => get(id).art.join('\n'), small: (id) => (SMALL[get(id).id] || get(id).art).join('\n') };
+})();

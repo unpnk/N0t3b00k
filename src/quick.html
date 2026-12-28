@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'">
+<title>[N0t3b00k] · быстрая заметка</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="quick" data-theme="paper">
+<div id="q-card">
+  <header id="q-head"><span id="q-word">[N0T3B00K]</span><span class="q-sep">//</span><span id="q-state">БЫСТРАЯ ЗАМЕТКА</span><span class="tb-space"></span><span id="q-spin" aria-hidden="true"></span></header>
+  <section id="q-write">
+    <textarea id="q-text" spellcheck="false" placeholder="Первая строка — заголовок&#10;дальше — текст. Markdown работает: - список, [] задача, ## заголовок"></textarea>
+    <footer class="q-foot"><span class="label dim">CTRL+ENTER — СОХРАНИТЬ · ESC — СКРЫТЬ</span><span class="tb-space"></span><button id="q-del" class="pill">✕ УДАЛИТЬ</button><button id="q-save" class="btn-ink">СОХРАНИТЬ →</button></footer>
+  </section>
+  <section id="q-pick" hidden>
+    <div class="label" id="q-pick-cap">КУДА ПОЛОЖИТЬ?</div>
+    <div id="q-folders"></div>
+    <div id="q-new" hidden><input id="q-new-name" type="text" maxlength="40" placeholder="ИМЯ ПАПКИ" spellcheck="false"><button id="q-new-ok" class="btn-ink">OK</button></div>
+    <footer class="q-foot"><span class="label dim">1–9 — ПАПКА · ENTER — БЕЗ ПАПКИ · ESC — НАЗАД</span></footer>
+  </section>
+  <section id="q-done" hidden><pre id="q-done-art"></pre><div class="label" id="q-done-text"></div></section>
+</div>
+<script src="js/i18n.js"></script>
+<script src="js/quick.js"></script>
+</body>
+</html>

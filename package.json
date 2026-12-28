@@ -1,0 +1,24 @@
+{
+  "name": "n0t3b00k",
+  "productName": "N0t3b00k",
+  "version": "1.6.0",
+  "description": "[N0t3b00k] — минималистичный блокнот с режимом доски. UNPNK x CLAUDE CODE",
+  "repository": "github:unpnk/N0t3b00k",
+  "main": "main.js",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "imapflow": "^2.12.1",
+    "jszip": "^3.10.1",
+    "mailparser": "^3.14.5",
+    "mammoth": "^1.8.0",
+    "pdfjs-dist": "4.10.38"
+  },
+  "devDependencies": {
+    "electron": "45.3.3",
+    "rcedit": "^5.0.2"
+  }
+}

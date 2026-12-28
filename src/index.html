@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' nb: data: blob:; media-src 'self' nb: blob:; font-src 'self'; frame-src nb:">
+<title>[N0t3b00k]</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="paper">
+
+<header id="titlebar">
+  <button id="btn-side" class="tb-btn" title="Скрыть / показать боковые панели (Ctrl+\)"></button>
+  <span id="wordmark" class="dots" aria-label="[N0t3b00k]"></span>
+  <span class="tb-tag" id="tb-tag">V1.3</span>
+  <div class="tb-space"></div>
+  <button id="btn-find" class="tb-btn" title="Поиск по всем заметкам (Ctrl+K)"></button><kbd id="find-kbd" hidden></kbd>
+  <button id="btn-import" class="tb-btn" title="Импорт файлов (Ctrl+O)"></button>
+  <button id="btn-pin" class="tb-btn" title="Поверх всех окон (Ctrl+Shift+P)"></button>
+  <button id="btn-theme" class="tb-btn" title="Тема"></button>
+  <button id="btn-cfg-tb" class="tb-btn" title="C0NF1G (Ctrl+,)"></button>
+  <span class="tb-sep"></span>
+  <button id="win-min" class="tb-btn" title="Свернуть"></button>
+  <button id="win-max" class="tb-btn" title="Развернуть"></button>
+  <button id="win-close" class="tb-btn tb-close" title="Закрыть"></button>
+</header>
+
+<main id="app">
+  <aside id="sidebar">
+    <div class="logo-block">
+      <pre id="logo" aria-hidden="true"></pre>
+      <div class="logo-cap"><span>NB—01</span><span>ASCII / MONO</span></div>
+    </div>
+    <nav id="nav"></nav>
+    <div class="field-block">
+      <pre id="ascii-field" aria-hidden="true" title="Клик — следующая анимация"></pre>
+    </div>
+    <div class="side-foot">
+      <div class="foot-row"><span class="label">ЗАМЕТОК</span><span id="stat-count" class="dots"></span></div>
+      <div class="foot-row"><span class="label" id="stat-date"></span></div>
+      <div class="me-row"><button id="me" class="me" title="Аккаунт"></button><button id="btn-settings" class="foot-gear" title="C0NF1G (Ctrl+,)"></button></div>
+      <div class="credit">UNPNK <b>×</b> CLAUDE CODE</div>
+    </div>
+  </aside>
+  <div class="split-h" data-split="side" title="Потяните, чтобы изменить ширину · двойной клик — сброс"></div>
+
+  <section id="list">
+    <div class="list-head">
+      <span class="label" id="list-title">ВСЕ ЗАМЕТКИ</span>
+      <button id="btn-new" class="btn-ink" title="Новая заметка (Ctrl+N)">+ НОВАЯ</button>
+    </div>
+    <label class="search"><span class="s-ico"></span><input id="search" type="text" placeholder="ПОИСК" spellcheck="false"></label>
+    <div id="notes"></div>
+    <div id="pickbar" hidden></div>
+  </section>
+  <div class="split-h" data-split="list" title="Потяните, чтобы изменить ширину · двойной клик — сброс"></div>
+
+  <section id="pane">
+    <i class="cross c1"></i><i class="cross c2"></i><i class="cross c3"></i><i class="cross c4"></i>
+
+    <div id="empty">
+      <pre id="empty-logo" aria-hidden="true"></pre>
+      <div id="empty-word" class="dots"></div>
+      <p class="label">ВЫБЕРИТЕ ЗАМЕТКУ ИЛИ СОЗДАЙТЕ НОВУЮ — CTRL+N</p>
+      <p class="label dim">ПЕРЕТАЩИТЕ ФАЙЛ В ОКНО, ЧТОБЫ ИМПОРТИРОВАТЬ</p>
+    </div>
+
+    <div id="note" hidden>
+      <div class="note-head">
+        <button id="note-folder" class="chip" title="Папка"></button>
+        <span class="label dim" id="note-date"></span>
+        <span class="label dim" id="note-count"></span>
+        <div class="tb-space"></div>
+        <div class="modes" id="mode-seg" data-v="text" role="tablist" aria-label="Вид заметки">
+          <button data-v="text" role="tab" title="Только текст (Ctrl+E — текст ↔ доска)"><svg viewBox="0 0 20 14"><rect x=".6" y=".6" width="18.8" height="12.8" rx="2"/><path d="M4 4.5h12M4 7h12M4 9.5h7"/></svg><span>ТЕКСТ</span></button>
+          <button data-v="split" role="tab" title="Текст слева, доска справа (Ctrl+Shift+E)"><svg viewBox="0 0 20 14"><rect x=".6" y=".6" width="18.8" height="12.8" rx="2"/><path d="M10 .6v12.8M3 4.5h4.5M3 7h4.5M3 9.5h3"/><circle class="f" cx="13.2" cy="5" r="1.3"/><circle class="f" cx="16.4" cy="9.2" r="1.3"/><path d="M14 6l1.6 2.2"/></svg><span>РЯДОМ</span></button>
+          <button data-v="board" role="tab" title="Только доска (Ctrl+E — текст ↔ доска)"><svg viewBox="0 0 20 14"><rect x=".6" y=".6" width="18.8" height="12.8" rx="2"/><rect class="f" x="3.5" y="3.5" width="4" height="3" rx=".6"/><rect class="f" x="12.5" y="7.5" width="4" height="3" rx=".6"/><path d="M7.5 5h3v4h2"/></svg><span>ДОСКА</span></button>
+        </div>
+        <button id="note-claude" class="chip claude-chip" title="Claude"></button>
+        <button id="note-more" class="chip" title="Действия">···</button>
+      </div>
+      <input id="title" type="text" placeholder="Без названия" spellcheck="false" maxlength="200">
+
+      <div id="nf" hidden>
+        <b>&gt;</b><input id="nf-q" type="text" placeholder="НАЙТИ В ЗАМЕТКЕ" spellcheck="false" autocomplete="off"><span id="nf-n"></span>
+        <button data-n="-1" title="Предыдущее (Shift+Enter)">↑</button><button data-n="1" title="Следующее (Enter)">↓</button><button data-n="x" title="Закрыть поиск (Esc)">✕</button>
+      </div>
+      <div id="views">
+      <div id="text-view">
+        <div id="toolbar"></div>
+        <div id="ed-scroll">
+          <div id="ed" contenteditable="true" spellcheck="false"></div>
+          <div id="tbl-tools" hidden>
+            <span id="fx-ref" class="fx-ref"></span>
+            <button data-a="row+">+ СТРОКА</button><button data-a="col+">+ СТОЛБЕЦ</button>
+            <button data-a="row-">− СТРОКА</button><button data-a="col-">− СТОЛБЕЦ</button>
+            <button data-a="del">✕ ТАБЛИЦА</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="split-h" data-split="text" title="Потяните, чтобы изменить ширину · двойной клик — сброс"></div>
+      <div id="board-view" hidden>
+        <div id="board">
+          <div id="world"></div>
+          <div id="marquee" hidden></div>
+        </div>
+        <div id="board-tools"></div>
+        <div id="board-selbar" hidden></div>
+        <div id="board-zoom">
+          <button data-z="out" title="Уменьшить">−</button><button data-z="reset" id="zoom-label" title="Сбросить масштаб">100%</button><button data-z="in" title="Увеличить">+</button><button data-z="shot" class="z-shot" title="Скриншот области (Ctrl+Shift+S)"><svg viewBox="0 0 16 16" width="15" height="15"><path d="M1.5 4.5h3l1.2-2h4.6l1.2 2h3v9h-13z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8.8" r="2.4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button><button data-z="focus" class="z-focus" title="Показать всё (F)"><svg viewBox="0 0 16 16" width="15" height="15"><path d="M1.5 5V1.5H5M11 1.5h3.5V5M14.5 11v3.5H11M5 14.5H1.5V11" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg></button><i class="z-sep"></i><button id="vid-toggle" hidden title="Остановить все видео">❚❚</button>
+        </div>
+        <div id="board-hint" class="label dim">КОЛЕСО — МАСШТАБ · ПРОБЕЛ / СКМ — ПЕРЕМЕЩЕНИЕ · ДВОЙНОЙ КЛИК — ТЕКСТ</div>
+        <div id="board-mode" class="label" hidden></div>
+      </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="slash" class="menu" hidden></div>
+<div id="fmt-pop" class="menu" hidden></div>
+<div id="find" hidden><div class="find-card">
+  <div class="find-head"><span class="find-ps"><span class="s-ico"></span><i class="find-cur"></i></span><input id="find-q" type="text" spellcheck="false" placeholder="ЧТО ИЩЕМ?" autocomplete="off"><span id="find-meta" class="label dim"></span></div>
+  <div class="find-cap label" id="find-cap">ПОИСК ПО ВСЕМ ЗАМЕТКАМ</div>
+  <div id="find-list"></div>
+  <div class="find-foot label dim"><span>↑↓ ВЫБОР · ENTER ОТКРЫТЬ · ESC ЗАКРЫТЬ</span><span id="find-scope"></span></div>
+</div></div>
+<div id="menu" class="menu" hidden></div>
+<div id="settings" class="config" hidden></div>
+<div id="theme-pop" class="menu" hidden></div>
+<div id="modal" hidden><div class="modal-card"><div class="label" id="modal-label"></div><input id="modal-input" type="text" spellcheck="false"><p id="modal-text"></p><div class="modal-btns"><button id="modal-cancel" class="pill">ОТМЕНА</button><button id="modal-ok" class="btn-ink">OK</button></div></div></div>
+<div id="hk-capture" hidden><div class="modal-card"><div class="label" id="hk-label">НАЖМИТЕ КЛАВИШУ</div><div id="hk-keys" class="hk-keys">…</div><p class="label dim">ESC — ОТМЕНА · BACKSPACE — СБРОСИТЬ</p></div></div>
+<div id="drop" hidden><div class="drop-card"><div class="dots" id="drop-word"></div><div class="label">ОТПУСТИТЕ ФАЙЛЫ ДЛЯ ИМПОРТА</div></div></div>
+<div id="toast" hidden></div>
+<input id="img-input" type="file" accept="image/*" multiple hidden>
+
+<script src="js/i18n.js"></script>
+<script src="js/logo-data.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/util.js"></script>
+<script src="js/formula.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/board.js"></script>
+<script src="js/avatar-data.js"></script>
+<script src="js/avatars.js"></script>
+<script src="js/ascii.js"></script>
+<script src="js/lock.js"></script>
+<script src="js/search.js"></script>
+<script src="js/notefind.js"></script>
+<script src="js/hub.js"></script>
+<script src="js/achieve.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
